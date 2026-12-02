@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="painel">
+    <div class="cabecalho-secao">
+        <div>
+            <h1>Minhas tarefas</h1>
+            <p class="subtitulo">Cadastre e acompanhe suas entregas acadêmicas.</p>
+        </div>
+    </div>
+    <form class="formulario" action="{{ url_for('adicionar') }}" method="post">
+        <h2>Nova tarefa</h2>
+        <div class="campo">
+            <label for="titulo">Título</label>
+            <input id="titulo" name="titulo" type="text" maxlength="120" required placeholder="Ex.: Entregar Projeto Integrador">
+        </div>
+        <div class="campo">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="3" required placeholder="Descreva o que precisa ser feito"></textarea>
+        </div>
+        <div class="campo">
+            <label for="data_entrega">Data de entrega</label>
+            <input id="data_entrega" name="data_entrega" type="date" required>
+        </div>
+        <button class="botao primario" type="submit">Adicionar tarefa</button>
+    </form>
+</section>
+
+<section class="lista">
+    <div class="lista-titulo">
+        <h2>Tarefas cadastradas</h2>
+        <span class="contador">{{ tarefas|length }} tarefa(s)</span>
+    </div>
+    {% if tarefas %}
+        <div class="tarefas">
+            {% for tarefa in tarefas %}
+            <article class="tarefa {% if tarefa.status == 'Concluída' %}finalizada{% endif %}">
+                <div class="tarefa-conteudo">
+                    <div class="linha-titulo">
+                        <h3>{{ tarefa.titulo }}</h3>
+                        <span class="status {% if tarefa.status == 'Concluída' %}status-concluida{% else %}status-pendente{% endif %}">{{ tarefa.status }}</span>
+                    </div>
+                    <p>{{ tarefa.descricao }}</p>
+                    <small>Entrega: {{ tarefa.data_entrega[8:10] }}/{{ tarefa.data_entrega[5:7] }}/{{ tarefa.data_entrega[0:4] }}</small>
+                </div>
+                <div class="acoes">
+                    <form action="{{ url_for('alternar_status', tarefa_id=tarefa.id) }}" method="post">
+                        <button class="botao pequeno secundario" type="submit">{% if tarefa.status == 'Pendente' %}Concluir{% else %}Reabrir{% endif %}</button>
+                    </form>
+                    <a class="botao pequeno claro" href="{{ url_for('editar', tarefa_id=tarefa.id) }}">Editar</a>
+                    <form action="{{ url_for('excluir', tarefa_id=tarefa.id) }}" method="post" onsubmit="return confirm('Deseja realmente excluir esta tarefa?');">
+                        <button class="botao pequeno perigo" type="submit">Excluir</button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="vazio">
+            <h3>Nenhuma tarefa cadastrada</h3>
+            <p>Use o formulário acima para adicionar sua primeira atividade.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Editar tarefa · OrganizaFácil{% endblock %}
+{% block content %}
+<section class="painel edicao">
+    <a class="voltar" href="{{ url_for('index') }}">← Voltar para tarefas</a>
+    <h1>Editar tarefa</h1>
+    <form class="formulario" method="post">
+        <div class="campo">
+            <label for="titulo">Título</label>
+            <input id="titulo" name="titulo" type="text" maxlength="120" required value="{{ tarefa.titulo }}">
+        </div>
+        <div class="campo">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="4" required>{{ tarefa.descricao }}</textarea>
+        </div>
+        <div class="campo">
+            <label for="data_entrega">Data de entrega</label>
+            <input id="data_entrega" name="data_entrega" type="date" required value="{{ tarefa.data_entrega }}">
+        </div>
+        <button class="botao primario" type="submit">Salvar alterações</button>
+    </form>
+</section>
+{% endblock %}
